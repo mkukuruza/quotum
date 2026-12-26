@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - name: Build release binary
+        run: cargo build --release --locked --target x86_64-unknown-linux-gnu
+      - name: Package artifacts
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          mkdir -p dist/bin dist/plugin
+          cp target/x86_64-unknown-linux-gnu/release/quotum dist/bin/quotum
+          cp README.md LICENSE CHANGELOG.md dist/bin/
+          tar -C dist/bin -czf "dist/quotum-${TAG}-linux-x86_64.tar.gz" quotum README.md LICENSE CHANGELOG.md
+
+          cp manifest.json Panel.qml PlainText.qml Model.js preview.png README.md LICENSE dist/plugin/
+          cp -r i18n dist/plugin/
+          install -d dist/plugin/assets
+          cp assets/*.svg dist/plugin/assets/
+          tar -C dist/plugin -czf "dist/omarchy-quotum-plugin-${TAG}.tar.gz" .
+
+          (cd dist && sha256sum "quotum-${TAG}-linux-x86_64.tar.gz" "omarchy-quotum-plugin-${TAG}.tar.gz" > SHA256SUMS)
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/quotum-*-linux-x86_64.tar.gz
+            dist/omarchy-quotum-plugin-*.tar.gz
+            dist/SHA256SUMS

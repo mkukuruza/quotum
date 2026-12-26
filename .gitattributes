@@ -1,0 +1,7 @@
+assets/** linguist-vendored
+contrib/** linguist-documentation
+docs/** linguist-documentation
+tests/** linguist-vendored
+*.svg linguist-vendored
+*.png binary
+*.gif binary

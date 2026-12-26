@@ -1,0 +1,79 @@
+name: PR Policy
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ai-disclosure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify AI / Agent Disclosure fields
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          body = os.environ.get("PR_BODY") or ""
+          pattern = re.compile(
+              r"^\s*[-*]?\s*(AI-assisted|Agent|Model|Reasoning effort|Human review)\s*:\s*(.*)$",
+              re.IGNORECASE | re.MULTILINE,
+          )
+          fields = {}
+          for key, value in pattern.findall(body):
+              fields[key.lower()] = value.strip()
+
+          required = ["ai-assisted", "agent", "model", "reasoning effort", "human review"]
+          empty_tokens = {"", "none", "n/a", "na", "tbd", "todo", "unknown", "-"}
+          effort_re = re.compile(r"^(low|medium|high|xhigh|max|default|none)(\s*\(.*\)|\s*/.*)?$", re.IGNORECASE)
+          errors = []
+
+          for key in required:
+              if key not in fields:
+                  errors.append(f"Missing required field: '{key}'")
+                  continue
+              val = fields[key]
+              if not val:
+                  errors.append(f"Empty value for '{key}'")
+              elif "<" in val and ">" in val:
+                  errors.append(f"Replace placeholder in '{key}': {val}")
+
+          if not errors:
+              assisted = fields["ai-assisted"].lower()
+              if assisted not in {"yes", "no"}:
+                  errors.append(f"'AI-assisted' must be 'Yes' or 'No', got: {fields['ai-assisted']}")
+              elif assisted == "yes":
+                  if fields["agent"].lower() in empty_tokens:
+                      errors.append("'Agent' must name the coding agent when AI-assisted is Yes")
+                  if fields["model"].lower() in empty_tokens:
+                      errors.append("'Model' must give the exact model id when AI-assisted is Yes")
+                  if not effort_re.match(fields["reasoning effort"]):
+                      errors.append(
+                          "'Reasoning effort' must start with low, medium, high, xhigh, max, default, or none"
+                      )
+              else:
+                  effort_no = fields["reasoning effort"].lower()
+                  if effort_no not in {"n/a", "na", "none"} and not effort_re.match(fields["reasoning effort"]):
+                      errors.append("'Reasoning effort' must be 'n/a' or 'none' when AI-assisted is No")
+
+              review = fields["human review"]
+              if review.lower() in empty_tokens or len(review) < 10:
+                  errors.append("'Human review' must describe what was reviewed/verified (at least 10 characters)")
+
+          if errors:
+              print("PR policy check failed. See AGENTS.md and .github/PULL_REQUEST_TEMPLATE.md:\n")
+              for err in errors:
+                  print(f"- {err}")
+              sys.exit(1)
+
+          print("PR AI / Agent Disclosure verified:")
+          for key in required:
+              print(f"  {key}: {fields[key]}")
+          PY

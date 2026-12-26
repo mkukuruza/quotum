@@ -1,0 +1,25 @@
+name: Provider request
+description: Request support for a subscription or API with a quota endpoint
+labels: ["enhancement"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+      placeholder: Example AI
+    validations:
+      required: true
+  - type: textarea
+    id: endpoint
+    attributes:
+      label: Quota or balance API endpoint (or official CLI command)
+      description: Quotum only integrates providers with a real quota/balance source, not local transcript scanning.
+    validations:
+      required: true
+  - type: textarea
+    id: auth
+    attributes:
+      label: Where credentials are stored
+      description: Env var name, config file path, or Secret Service lookup key (never paste real tokens).
+    validations:
+      required: true

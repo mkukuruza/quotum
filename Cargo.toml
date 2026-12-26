@@ -1,0 +1,39 @@
+[package]
+name = "quotum"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+description = "Lightweight native quota, burn-pace, and multi-account monitor for 18 AI coding subscriptions (Omarchy, Hyprland, Niri, Sway, Waybar)"
+publish = false
+
+[dependencies]
+rustix = { version = "1", features = ["fs", "process"] }
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+aes-gcm = { version = "0.10", default-features = false, features = ["aes", "alloc"] }
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+ring = { version = "0.17", default-features = false }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[workspace]
+
+[workspace.metadata.korsai]
+# Provider answers are loosely shaped third-party JSON that changes without
+# notice. Reading them by pointer keeps one renamed or missing optional field
+# from failing a whole provider; typed structs would trade that tolerance
+# for nothing the contract tests do not already pin.
+ignore = ["untyped-json"]

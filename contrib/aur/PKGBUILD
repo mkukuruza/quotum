@@ -1,0 +1,37 @@
+# Maintainer: mkukuruza
+pkgname=quotum
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Lightweight native quota and account monitor for AI coding subscriptions'
+arch=('x86_64' 'aarch64')
+url='https://github.com/mkukuruza/quotum'
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=(
+  'libsecret: Secret Service lookup via secret-tool'
+  'sqlite: reading OpenCode and Cursor local stores'
+  'waybar: status bar integration outside Omarchy'
+)
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "quotum-${pkgver}"
+  export CARGO_TARGET_DIR=target
+  cargo build --release --locked
+}
+
+check() {
+  cd "quotum-${pkgver}"
+  cargo test --locked
+}
+
+package() {
+  cd "quotum-${pkgver}"
+  install -Dm755 target/release/quotum "${pkgdir}/usr/bin/quotum"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 contrib/waybar/config.jsonc "${pkgdir}/usr/share/doc/${pkgname}/waybar/config.jsonc"
+  install -Dm644 contrib/waybar/style.css "${pkgdir}/usr/share/doc/${pkgname}/waybar/style.css"
+}

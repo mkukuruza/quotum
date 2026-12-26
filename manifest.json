@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "mkukuruza.quotum",
+  "name": "Quotum",
+  "version": "1.0.0",
+  "author": "mkukuruza",
+  "license": "MIT",
+  "homepage": "https://github.com/mkukuruza/quotum",
+  "description": "Limits, balances, pace markers and one-click account switching for 18 AI coding subscriptions (Claude, Codex, Antigravity, Copilot, Cursor, Grok, Droid, OpenCode Go, Command Code, Kimi, MiniMax, Mistral Vibe, Ollama Cloud, Amp, DeepSeek, OpenRouter, Z.ai, Synthetic) plus custom JSON APIs, from one small Rust binary.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Quotum",
+    "description": "Rate-limit meters, reset countdowns and prepaid balances for every AI coding subscription and account, with switch and launch buttons.",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "refreshIntervalSec": 300,
+      "showLabel": false
+    },
+    "schema": [
+      { "key": "refreshIntervalSec", "type": "integer", "label": "Refresh interval (seconds)", "min": 30, "max": 3600, "step": 30, "defaultValue": 300 },
+      { "key": "showLabel", "type": "boolean", "label": "Show the fullest limit next to the bar icon", "defaultValue": false }
+    ]
+  }
+}

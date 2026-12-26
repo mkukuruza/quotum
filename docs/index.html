@@ -1,0 +1,2069 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quotum | Every AI Limit on Your Linux Bar, Zero Daemon</title>
+  <meta name="description" content="Native Rust quota, burn-pace, and multi-account monitor for 18 AI coding subscriptions on Linux. Zero daemon, 3.0 MiB binary, Omarchy QML and Waybar." />
+  <link rel="canonical" href="https://mkukuruza.github.io/quotum/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0b0b'/%3E%3Cline x1='16' y1='5' x2='16' y2='9' stroke='%23f38d70' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='4.5' r='1.8' fill='%23f38d70'/%3E%3Crect x='6' y='9' width='20' height='15' rx='4.5' fill='none' stroke='%23f38d70' stroke-width='2.4'/%3E%3Ccircle cx='12.2' cy='16.2' r='1.7' fill='%23efe7e3'/%3E%3Ccircle cx='19.8' cy='16.2' r='1.7' fill='%23efe7e3'/%3E%3Crect x='9' y='26' width='14' height='2.6' rx='1.3' fill='%23f38d70'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mkukuruza.github.io/quotum/" />
+  <meta property="og:title" content="Quotum | Every AI Limit on Your Linux Bar, Zero Daemon" />
+  <meta property="og:description" content="Zero-daemon quota, burn-pace, and multi-account monitor for 18 AI coding subscriptions. Native QML on Omarchy (Hyprland) and Waybar on Linux." />
+  <meta property="og:image" content="https://mkukuruza.github.io/quotum/assets/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Quotum | Every AI Limit on Your Linux Bar, Zero Daemon" />
+  <meta name="twitter:description" content="Zero-daemon quota, burn-pace, and multi-account monitor for 18 AI coding subscriptions on Omarchy, Hyprland, and Waybar." />
+  <meta name="twitter:image" content="https://mkukuruza.github.io/quotum/assets/social-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Quotum",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux",
+    "description": "Native Rust quota, burn-pace, and multi-account monitor for 18 AI coding subscriptions on Linux.",
+    "programmingLanguage": ["Rust", "QML"],
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "url": "https://mkukuruza.github.io/quotum/",
+    "codeRepository": "https://github.com/mkukuruza/quotum",
+    "downloadUrl": "https://github.com/mkukuruza/quotum/releases/latest",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <script defer src="./components/rise-text.js"></script>
+  <script defer src="./components/roll-text.js"></script>
+  <script defer src="./components/auto-steps.js"></script>
+  <script defer src="./components/edge-light.js"></script>
+  <script defer src="./components/scrub-text.js"></script>
+  <script defer src="./components/horizon-glow.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0b0b;
+      --surface: #151212;
+      --raised: #1e1919;
+      --panel: #252020;
+      --line: rgba(239, 231, 227, 0.11);
+      --line-strong: rgba(239, 231, 227, 0.22);
+      --fg: #efe7e3;
+      --muted: #9b918d;
+      --dim: #736966;
+      --accent: #f38d70;
+      --accent-soft: rgba(243, 141, 112, 0.12);
+      --accent-ink: #0d0b0b;
+      --warning: #f9cc6c;
+      --urgent: #fd6883;
+      --track: rgba(239, 231, 227, 0.14);
+      --grid-dot: rgba(239, 231, 227, 0.055);
+      --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+      --sans: "Space Grotesk", "Adwaita Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --frame: 1180px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        color-scheme: light;
+        --bg: #f4efe9;
+        --surface: #ffffff;
+        --raised: #ece5dd;
+        --panel: #faf6f2;
+        --line: rgba(23, 20, 19, 0.12);
+        --line-strong: rgba(23, 20, 19, 0.24);
+        --fg: #171413;
+        --muted: #5e5652;
+        --dim: #7a706b;
+        --accent: #c95c40;
+        --accent-soft: rgba(201, 92, 64, 0.1);
+        --accent-ink: #ffffff;
+        --warning: #b87c14;
+        --urgent: #c83e60;
+        --track: rgba(23, 20, 19, 0.12);
+        --grid-dot: rgba(23, 20, 19, 0.06);
+      }
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4efe9;
+      --surface: #ffffff;
+      --raised: #ece5dd;
+      --panel: #faf6f2;
+      --line: rgba(23, 20, 19, 0.12);
+      --line-strong: rgba(23, 20, 19, 0.24);
+      --fg: #171413;
+      --muted: #5e5652;
+      --dim: #7a706b;
+      --accent: #c95c40;
+      --accent-soft: rgba(201, 92, 64, 0.1);
+      --accent-ink: #ffffff;
+      --warning: #b87c14;
+      --urgent: #c83e60;
+      --track: rgba(23, 20, 19, 0.12);
+      --grid-dot: rgba(23, 20, 19, 0.06);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0d0b0b;
+      --surface: #151212;
+      --raised: #1e1919;
+      --panel: #252020;
+      --line: rgba(239, 231, 227, 0.11);
+      --line-strong: rgba(239, 231, 227, 0.22);
+      --fg: #efe7e3;
+      --muted: #9b918d;
+      --dim: #736966;
+      --accent: #f38d70;
+      --accent-soft: rgba(243, 141, 112, 0.12);
+      --accent-ink: #0d0b0b;
+      --warning: #f9cc6c;
+      --urgent: #fd6883;
+      --track: rgba(239, 231, 227, 0.14);
+      --grid-dot: rgba(239, 231, 227, 0.055);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    code, pre, .mono { font-family: var(--mono); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Architectural outer grid frame */
+    .frame {
+      max-width: var(--frame);
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+
+    .band {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reg {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .reg::before, .reg::after {
+      content: "";
+      position: absolute;
+      background: var(--line-strong);
+    }
+    .reg::before { left: 5px; top: 0; width: 1px; height: 11px; }
+    .reg::after { top: 5px; left: 0; width: 11px; height: 1px; }
+    .reg.bl { left: -6px; bottom: -6px; }
+    .reg.br { right: -6px; bottom: -6px; }
+    .reg.tl { left: -6px; top: -6px; }
+    .reg.tr { right: -6px; top: -6px; }
+
+    /* Band 0: Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--frame);
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 24px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.025em;
+    }
+    .brand-mark {
+      width: 22px;
+      height: 22px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .nav-links a {
+      padding: 6px 2px;
+      transition: color 180ms var(--ease-soft);
+    }
+    .nav-links a:hover { color: var(--fg); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      min-height: 34px;
+      padding: 0 11px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-soft), background 180ms var(--ease-soft);
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 6px;
+      background: var(--fg);
+      color: var(--bg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: opacity 180ms var(--ease-soft);
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* Band 1: Split Architectural Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      align-items: stretch;
+    }
+    .hero-copy {
+      padding: 40px 44px 36px 40px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .coord {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .coord::before {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(40px, 5.1vw, 66px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+      max-width: 11.5ch;
+    }
+    .hero-lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 44ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 7px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease-soft), background 180ms var(--ease-soft), transform 140ms var(--ease-soft);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--line-strong);
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .hero-hint {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      border: 1px solid var(--line-strong);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    /* Right column: Live Interactive Quotum Instrument */
+    .hero-stage {
+      padding: 18px 24px 14px;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .omarchy-shell {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .omarchy-bar {
+      height: 36px;
+      padding: 0 12px;
+      background: var(--raised);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .bar-left, .bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ws {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ws b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 10.5px;
+    }
+    .bar-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--line-strong);
+    }
+    .bar-widget {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--fg);
+      border-radius: 5px;
+      height: 24px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms var(--ease-soft), border-color 150ms var(--ease-soft);
+    }
+    .bar-widget:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .bar-widget[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    .bar-widget svg { width: 13px; height: 13px; display: block; }
+    .bar-widget.alarm { color: var(--urgent); }
+
+    .popup-wrap {
+      padding: 10px 12px;
+      background: var(--bg);
+      position: relative;
+      min-height: 392px;
+      display: flex;
+      flex-direction: column;
+    }
+    .popup-closed-msg {
+      margin: auto;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding: 48px 16px;
+    }
+    .popup-card {
+      background: var(--panel);
+      border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+      border-radius: 8px;
+      padding: 12px 15px;
+      transition: opacity 220ms var(--ease-soft), transform 220ms var(--ease-soft);
+      transform-origin: top right;
+      position: relative;
+    }
+    .popup-card.hidden {
+      display: none;
+    }
+    .q-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .q-hero-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .q-hero-id svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .q-hero-title {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .q-hero-meta {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .q-refresh {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--raised);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 150ms var(--ease-soft), color 150ms var(--ease-soft), transform 280ms var(--ease-soft);
+    }
+    .q-refresh:hover { border-color: var(--accent); color: var(--accent); }
+    .q-refresh.spin { transform: rotate(360deg); }
+
+    .q-entry {
+      padding: 5.5px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .q-entry:last-of-type { border-bottom: none; padding-bottom: 2px; }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .q-prov {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .q-prov img {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .q-name {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .q-acct {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .q-star {
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 1;
+      padding: 2px 5px;
+      font-family: var(--mono);
+    }
+    .q-switch {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--raised);
+      color: var(--fg);
+      border-radius: 5px;
+      height: 22px;
+      padding: 0 7px;
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 150ms var(--ease-soft), color 150ms var(--ease-soft);
+    }
+    .q-switch:hover { border-color: var(--accent); color: var(--accent); }
+
+    .q-row {
+      display: grid;
+      grid-template-columns: 98px minmax(0, 1fr) 82px;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 4px;
+      margin: 0 -4px;
+      border-radius: 4px;
+      cursor: default;
+      transition: background 140ms var(--ease-soft);
+    }
+    .q-row:hover, .q-row:focus-visible {
+      background: color-mix(in srgb, var(--fg) 6%, transparent);
+    }
+    .q-lbl {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .q-meter {
+      position: relative;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--track);
+    }
+    .q-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: var(--fg);
+      transition: width 360ms var(--ease-soft);
+    }
+    .q-fill.warn { background: var(--warning); }
+    .q-fill.alarm { background: var(--urgent); }
+    .q-pace {
+      position: absolute;
+      top: -3px;
+      width: 2px;
+      height: 11px;
+      border-radius: 1px;
+      background: var(--accent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .q-val {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .q-val.alarm { color: var(--urgent); }
+
+    .q-tooltip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.45;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .q-tooltip-sub { color: var(--accent); font-weight: 600; }
+    .q-tooltip-idle { color: var(--muted); }
+
+    .q-footer {
+      margin-top: 7px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--dim);
+    }
+    .stage-caption {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Telemetry rail */
+    .telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+    }
+    .tel-cell {
+      padding: 15px 22px;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+    .tel-cell:last-child { border-right: none; }
+    .tel-val {
+      font-family: var(--mono);
+      font-size: clamp(20px, 2.2vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .tel-val span { color: var(--accent); }
+    .tel-label {
+      margin-top: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Section chrome */
+    .sec-pad { padding: 64px 40px; }
+    .sec-eyebrow {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3.2vw, 40px);
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+    .sec-lead {
+      margin: 0 0 34px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 58ch;
+    }
+
+    /* Band 2: Interactive Walkthrough (<auto-steps>) */
+    auto-steps {
+      color: var(--fg);
+      font-family: var(--sans);
+    }
+    auto-steps [data-step] {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .scene-box {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 20px;
+      overflow: hidden;
+    }
+    .sim-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .sim-badge {
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sim-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .sim-meter-row {
+      display: grid;
+      grid-template-columns: 116px minmax(0, 1fr) 92px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sim-meter {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--track);
+    }
+    .sim-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      background: var(--fg);
+      transition: width 160ms var(--ease-soft), background 160ms var(--ease-soft);
+    }
+    .sim-fill.warn { background: var(--warning); }
+    .sim-fill.alarm { background: var(--urgent); }
+    .sim-tick {
+      position: absolute;
+      top: -5px;
+      width: 3px;
+      height: 18px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: translateX(-50%);
+      transition: left 160ms var(--ease-soft);
+    }
+    .sim-readout {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .sim-readout strong { color: var(--accent); }
+    .sim-sliders {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .slider-lbl {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .slider-lbl span {
+      display: flex;
+      justify-content: space-between;
+      color: var(--fg);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .scene-media {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    .scene-media img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .scene-cli {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .mini-code {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+      color: var(--fg);
+    }
+    .mini-code .p { color: var(--accent); }
+    .cmp-wrap {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+      min-width: 440px;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+    .cmp-table th {
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--raised);
+    }
+    .cmp-table tr:last-child td { border-bottom: none; }
+    .cmp-table td.hi { color: var(--accent); font-weight: 600; }
+
+    /* Band 3: Scrub Statement */
+    .statement-band {
+      padding: 84px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .statement {
+      margin: 0;
+      font-size: clamp(24px, 3.1vw, 39px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      font-weight: 500;
+      max-width: 30ch;
+      color: var(--fg);
+    }
+    .statement-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Band 4: Architectural Provider Ledger */
+    .ledger-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .ledger-top .sec-lead { margin-bottom: 0; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .flt-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      min-height: 36px;
+      padding: 0 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 160ms var(--ease-soft), color 160ms var(--ease-soft), background 160ms var(--ease-soft);
+    }
+    .flt-btn:hover { border-color: var(--line-strong); color: var(--fg); }
+    .flt-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .ledger {
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .prov-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      transition: background 160ms var(--ease-soft);
+    }
+    .prov-row:hover { background: var(--surface); }
+    .prov-row[hidden] { display: none; }
+    .prov-row img {
+      width: 20px;
+      height: 20px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .prov-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .prov-name {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--fg);
+    }
+    .prov-desc {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .prov-cap {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .prov-row.custom-row { grid-column: 1 / -1; }
+    .exclusion-note {
+      margin: 18px 0 0;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Band 5: Install Console + Edge-light Security */
+    .console-shell {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      margin-bottom: 44px;
+    }
+    .console-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 12px;
+      background: var(--raised);
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .console-tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-soft), border-color 160ms var(--ease-soft);
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .copy-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      margin: 6px 0;
+      transition: border-color 160ms var(--ease-soft), color 160ms var(--ease-soft);
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .console-body {
+      padding: 20px 22px;
+      background: var(--bg);
+    }
+    .console-note {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .console-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .console-pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--fg);
+      overflow-x: auto;
+    }
+    .uninstall-details {
+      border-top: 1px solid var(--line);
+      padding: 12px 22px;
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .uninstall-details summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--fg);
+      font-weight: 500;
+    }
+    .uninstall-details pre {
+      margin: 12px 0 2px;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--fg);
+    }
+
+    .sec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      --light: #f38d70;
+      --reach: 280px;
+      --edge: 1.5px;
+      --wash: 8%;
+    }
+    :root[data-theme="light"] .sec-grid { --light: #c95c40; --wash: 5%; }
+    .sec-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.06em;
+    }
+    .sec-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .sec-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .sec-card code {
+      font-size: 12px;
+      color: var(--fg);
+      background: var(--raised);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Band 6: Horizon Glow Closing Band */
+    horizon-glow {
+      display: block;
+      color: #efe7e3;
+      border-top: 1px solid rgba(239, 231, 227, 0.14);
+    }
+    .closing-wrap {
+      max-width: var(--frame);
+      margin: 0 auto;
+      padding: 96px 40px 38px;
+      border-left: 1px solid rgba(239, 231, 227, 0.12);
+      border-right: 1px solid rgba(239, 231, 227, 0.12);
+      position: relative;
+    }
+    .closing-head {
+      max-width: 560px;
+      margin: 0 auto 56px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .closing-head h2 {
+      font-size: clamp(32px, 4.4vw, 54px);
+      color: #efe7e3;
+      margin-bottom: 14px;
+      letter-spacing: -0.04em;
+    }
+    .closing-head p {
+      color: #c7bbb5;
+      margin: 0 0 26px;
+      font-size: 16px;
+    }
+    .closing-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .closing-btn-dark {
+      background: #efe7e3;
+      color: #0d0b0b;
+      border: 1px solid #efe7e3;
+    }
+    .closing-btn-dark:hover { opacity: 0.9; }
+    .closing-btn-ghost {
+      background: rgba(13, 11, 11, 0.55);
+      color: #efe7e3;
+      border: 1px solid rgba(239, 231, 227, 0.28);
+    }
+    .closing-btn-ghost:hover { border-color: #f38d70; }
+    .watermark {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: clamp(64px, 14vw, 172px);
+      line-height: 0.85;
+      letter-spacing: -0.06em;
+      text-align: center;
+      color: rgba(239, 231, 227, 0.11);
+      user-select: none;
+      pointer-events: none;
+      margin: 4px 0 28px;
+    }
+    .foot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid rgba(239, 231, 227, 0.14);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #c7bbb5;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .foot-links a:hover { color: #f38d70; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-copy {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 44px 24px 36px;
+      }
+      .hero-stage { padding: 24px 20px; }
+      .telemetry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tel-cell:nth-child(2) { border-right: none; }
+      .tel-cell:nth-child(1), .tel-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .sec-pad { padding: 48px 24px; }
+      .statement-band { padding: 56px 24px; }
+      .ledger { grid-template-columns: 1fr; }
+      .prov-row.custom-row { grid-column: auto; }
+      .scene-media { grid-template-columns: 1fr; }
+      .scene-media img { max-width: 340px; }
+      .sim-sliders { grid-template-columns: 1fr; }
+      .sec-grid { grid-template-columns: 1fr; }
+      .closing-wrap { padding: 64px 24px 32px; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 0 14px; }
+      .nav-links { display: none; }
+      .theme-btn, .nav-cta { min-height: 40px; }
+      .frame { border-left: none; border-right: none; }
+      .reg { display: none; }
+      .q-row { grid-template-columns: 82px minmax(0, 1fr) 74px; gap: 6px; }
+      .sim-meter-row { grid-template-columns: 88px minmax(0, 1fr) 76px; }
+      .telemetry { grid-template-columns: 1fr 1fr; }
+      .tel-cell { padding: 16px 14px; }
+      .sec-pad { padding: 40px 16px; }
+      .hero-copy { padding: 34px 16px 28px; }
+      .hero-stage { padding: 16px 12px; }
+      .closing-wrap { border-left: none; border-right: none; padding: 56px 16px 28px; }
+      .bar-hide-sm { display: none; }
+    }
+
+    @media (max-width: 380px) {
+      .q-row { grid-template-columns: 74px minmax(0, 1fr) 64px; }
+      .prov-cap { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Quotum home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <line x1="12" y1="3" x2="12" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="2.6" r="1.4" fill="var(--accent)" />
+          <rect x="4" y="6.5" width="16" height="12" rx="3.5" stroke="currentColor" stroke-width="2" />
+          <circle cx="9.2" cy="12.4" r="1.3" fill="currentColor" />
+          <circle cx="14.8" cy="12.4" r="1.3" fill="currentColor" />
+          <rect x="6.5" y="20.4" width="11" height="2.2" rx="1.1" fill="var(--accent)" />
+        </svg>
+        <span>Quotum</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#walkthrough" aria-label="Walkthrough"><roll-text>Walkthrough</roll-text></a>
+        <a href="#providers" aria-label="Providers"><roll-text>Providers</roll-text></a>
+        <a href="#install" aria-label="Install"><roll-text>Install</roll-text></a>
+        <a href="#security" aria-label="Security"><roll-text>Security</roll-text></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Light</button>
+        <a class="nav-cta" href="https://github.com/mkukuruza/quotum" aria-label="GitHub repository"><roll-text>GitHub</roll-text></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="frame">
+    <!-- Band 1: Architectural Hero + Live Interactive Instrument -->
+    <section class="band" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="coord">RUST &middot; OMARCHY QML &middot; WAYBAR &middot; MIT</div>
+          <h1 id="hero-title"><rise-text>Every AI limit on your bar. Zero daemon.</rise-text></h1>
+          <p class="hero-lead">One Rust binary reads limits, burn pace, and balances across 18 AI coding subscriptions. Native QML panel on Omarchy (Hyprland), or plain Waybar JSON on CachyOS, Niri, Sway, Arch, and Fedora.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/mkukuruza/quotum">View on GitHub &rarr;</a>
+            <a class="btn btn-ghost" href="https://github.com/mkukuruza/quotum/releases/latest">Latest release</a>
+          </div>
+          <p class="hero-hint">
+            <span>Try the panel: hover a bar, click</span>
+            <span class="kbd">&#8644;</span>
+            <span>to switch Codex, or press</span>
+            <span class="kbd">R</span>
+            <span>to refresh</span>
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="omarchy-shell" aria-label="Interactive Quotum panel preview">
+            <div class="omarchy-bar">
+              <div class="bar-left">
+                <span class="ws"><b>1</b><span>2</span><span>3</span></span>
+                <span class="bar-sep bar-hide-sm"></span>
+                <span class="bar-hide-sm">Omarchy &middot; Hyprland</span>
+              </div>
+              <div class="bar-right">
+                <button id="bar-toggle" class="bar-widget alarm" type="button" aria-expanded="true" aria-controls="live-popup" title="Toggle Quotum popup">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <line x1="12" y1="3" x2="12" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <rect x="4" y="6.5" width="16" height="12" rx="3.5" stroke="currentColor" stroke-width="2" />
+                    <circle cx="9.2" cy="12.4" r="1.4" fill="currentColor" />
+                    <circle cx="14.8" cy="12.4" r="1.4" fill="currentColor" />
+                  </svg>
+                  <span id="bar-peak">92%</span>
+                </button>
+                <span class="bar-hide-sm">14:22</span>
+              </div>
+            </div>
+
+            <div class="popup-wrap">
+              <div id="live-popup" class="popup-card">
+                <div class="q-hero">
+                  <div class="q-hero-id">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <line x1="12" y1="3" x2="12" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                      <circle cx="12" cy="2.6" r="1.4" fill="var(--accent)" />
+                      <rect x="4" y="6.5" width="16" height="12" rx="3.5" stroke="currentColor" stroke-width="2" />
+                      <circle cx="9.2" cy="12.4" r="1.4" fill="currentColor" />
+                      <circle cx="14.8" cy="12.4" r="1.4" fill="currentColor" />
+                    </svg>
+                    <div>
+                      <div class="q-hero-title">Quotum</div>
+                      <div class="q-hero-meta" id="hero-meta">6 accounts</div>
+                    </div>
+                  </div>
+                  <button id="q-refresh-btn" class="q-refresh" type="button" aria-label="Refresh preview bars" title="Refresh (R)">&#8635;</button>
+                </div>
+
+                <div id="q-entries"></div>
+
+                <div class="q-tooltip" id="q-tooltip" aria-live="polite">
+                  <span class="q-tooltip-idle">Hover any meter to inspect burn rate and time until exhaustion.</span>
+                </div>
+                <div class="q-footer" id="q-footer">Updated just now &middot; R refreshes now</div>
+              </div>
+              <div id="popup-closed" class="popup-closed-msg" hidden>
+                Panel closed. Click the robot icon in the bar above to reopen.
+              </div>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <span>Interactive preview &middot; fictional accounts</span>
+            <span>Real brand SVGs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry" aria-label="Measured binary footprint">
+        <div class="tel-cell">
+          <div class="tel-val">0 <span>MiB</span></div>
+          <div class="tel-label">Idle RAM (no daemon)</div>
+        </div>
+        <div class="tel-cell">
+          <div class="tel-val">3.0 <span>MiB</span></div>
+          <div class="tel-label">Stripped binary (libc, libgcc_s)</div>
+        </div>
+        <div class="tel-cell">
+          <div class="tel-val">27 <span>ms</span></div>
+          <div class="tel-label">Cached refresh, 13 accounts (6.5 MiB RSS)</div>
+        </div>
+        <div class="tel-cell">
+          <div class="tel-val">69 <span>/ 0</span></div>
+          <div class="tel-label">Cargo.lock crates / duplicates</div>
+        </div>
+      </div>
+      <span class="reg bl" aria-hidden="true"></span>
+      <span class="reg br" aria-hidden="true"></span>
+    </section>
+
+    <!-- Band 2: Interactive Walkthrough (<auto-steps>) -->
+    <section id="walkthrough" class="band sec-pad">
+      <div class="sec-eyebrow">01 / Walkthrough</div>
+      <h2>How it earns its space on the bar</h2>
+      <p class="sec-lead">Click any step to inspect it directly, or let it advance. Adjust the burn-pace sliders to test the exact math the QML panel draws.</p>
+
+      <auto-steps seconds="6.5">
+        <div data-step="Read burn pace before hitting 100%">
+          Fixed 5-hour and 7-day meters carry a vertical pace tick comparing quota spent against time elapsed. Calendar months vary in length and omit the tick.
+        </div>
+        <div data-scene>
+          <div class="scene-box">
+            <div class="sim-head">
+              <span>5-hour session pace calculator</span>
+              <span class="sim-badge">Live math</span>
+            </div>
+            <div class="sim-panel">
+              <div class="sim-meter-row">
+                <span class="mono" style="font-size:12px;">Session (5h)</span>
+                <div class="sim-meter">
+                  <div class="sim-fill warn" id="sim-fill" style="width:62%"></div>
+                  <div class="sim-tick" id="sim-tick" style="left:38%"></div>
+                </div>
+                <span class="mono" id="sim-pct-reset" style="font-size:12px;text-align:right;color:var(--muted);">62% &middot; 3h 6m</span>
+              </div>
+              <div class="sim-readout" id="sim-readout">
+                Session (5-hour): 62% used, resets in 3h 6m<br />
+                <strong>Pace 1.6x &middot; runs out in 1h 52m</strong>
+              </div>
+            </div>
+            <div class="sim-sliders">
+              <label class="slider-lbl">
+                <span>Quota used <b id="sim-used-out">62%</b></span>
+                <input id="sim-used" type="range" min="1" max="100" value="62" />
+              </label>
+              <label class="slider-lbl">
+                <span>Window elapsed <b id="sim-elapsed-out">38%</b></span>
+                <input id="sim-elapsed" type="range" min="5" max="98" value="38" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div data-step="Switch accounts in one click">
+          Claude, Codex, and Grok switch through Omarchy's account registry when present. Antigravity isolates extra aliases via file-backed token homes without calling internal Google APIs.
+        </div>
+        <div data-scene>
+          <div class="scene-box">
+            <div class="scene-media">
+              <img src="./preview.gif" width="520" height="738" loading="lazy" alt="Silent real-panel capture of Quotum opening from the Omarchy bar, hovering a burn-pace tooltip, and switching Codex accounts" />
+              <div class="scene-cli">
+                <div class="mono" style="font-size:11.5px;color:var(--accent);">REAL PANEL CAPTURE &middot; NO AUDIO</div>
+                <p style="margin:0;font-size:14.5px;color:var(--muted);">Opening Quotum from the Hyprland bar, checking the 5-hour burn-pace tooltip on Claude, and moving the active star between two Codex accounts.</p>
+                <pre class="mini-code"><span class="p">$</span> quotum switch codex alex
+<span class="p">$</span> quotum launch agy ag2
+<span class="p">$</span> quotum providers</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-step="Inspect the binary and plug into Waybar">
+          No interpreter, no Electron shell, no hidden tray process. The same binary prints Waybar JSON for CachyOS Hyprland, Niri, Sway, Arch, and Fedora.
+        </div>
+        <div data-scene>
+          <div class="scene-box">
+            <img src="./assets/cli-demo.gif" width="780" height="430" loading="lazy" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block;" alt="Terminal output showing the 3.0 MiB binary, shared libraries, zero duplicate crates, and Waybar JSON output" />
+            <div class="cmp-wrap">
+              <table class="cmp-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Quotum</th>
+                    <th>Python scripts</th>
+                    <th>Electron daemons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Idle RAM</td>
+                    <td class="hi">0 MiB</td>
+                    <td>0 MiB</td>
+                    <td>150 to 400+ MiB</td>
+                  </tr>
+                  <tr>
+                    <td>Cached refresh (13)</td>
+                    <td class="hi">27 ms, 6.5 MiB</td>
+                    <td>150 to 600+ ms</td>
+                    <td>In-memory</td>
+                  </tr>
+                  <tr>
+                    <td>Installed size</td>
+                    <td class="hi">3.0 MiB</td>
+                    <td>Interpreter + deps</td>
+                    <td>100+ MiB</td>
+                  </tr>
+                  <tr>
+                    <td>Dependencies</td>
+                    <td class="hi">69 crates, 0 dupes</td>
+                    <td>Varies</td>
+                    <td>Hundreds+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </auto-steps>
+      <span class="reg bl" aria-hidden="true"></span>
+      <span class="reg br" aria-hidden="true"></span>
+    </section>
+
+    <!-- Band 3: Editorial Scrub Statement -->
+    <section class="band statement-band" aria-label="Architecture principle">
+      <p class="statement">
+        <scrub-text>No Electron shell. No background daemon. No scanning gigabytes of local session logs. One 3.0 MiB Rust binary wakes, queries official quota endpoints, writes mode 0600 cache only when values change, and leaves memory empty.</scrub-text>
+      </p>
+      <p class="statement-meta">Measured directly on Linux x86_64 with wait4 against the stripped release binary.</p>
+      <span class="reg bl" aria-hidden="true"></span>
+      <span class="reg br" aria-hidden="true"></span>
+    </section>
+
+    <!-- Band 4: Architectural Provider Ledger -->
+    <section id="providers" class="band sec-pad">
+      <div class="ledger-top">
+        <div>
+          <div class="sec-eyebrow">02 / Coverage</div>
+          <h2>18 built-in providers plus custom JSON</h2>
+          <p class="sec-lead">Filter by auth model or multi-account support. Brand marks switch automatically between dark and light themes.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter providers">
+          <button class="flt-btn active" type="button" data-filter="all">All 19</button>
+          <button class="flt-btn" type="button" data-filter="multi">Multi-account</button>
+          <button class="flt-btn" type="button" data-filter="oauth">OAuth / CLI</button>
+          <button class="flt-btn" type="button" data-filter="key">API key</button>
+        </div>
+      </div>
+
+      <div class="ledger" id="provider-ledger"></div>
+      <p class="exclusion-note">Kiro, Qwen Code, and Hermes are intentionally excluded because those tools expose no quota API today, and Quotum avoids scanning large local session transcript databases.</p>
+      <span class="reg bl" aria-hidden="true"></span>
+      <span class="reg br" aria-hidden="true"></span>
+    </section>
+
+    <!-- Band 5: Install Console + Edge-Light Security Grid -->
+    <section id="install" class="band sec-pad">
+      <div class="sec-eyebrow">03 / Install</div>
+      <h2>One repo, two frontends</h2>
+      <p class="sec-lead">Build from source with a single script, or download the latest release archive without installing Rust.</p>
+
+      <div class="console-shell">
+        <div class="console-bar">
+          <div class="console-tabs" role="tablist" aria-label="Install method">
+            <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="omarchy">Omarchy</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="waybar">Waybar</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="prebuilt">Prebuilt</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="pkgbuild">PKGBUILD</button>
+          </div>
+          <button class="copy-btn" type="button" id="console-copy">Copy</button>
+        </div>
+        <div class="console-body">
+          <p class="console-note" id="console-note">Builds with CARGO_BUILD_JOBS=2 at lowest CPU and I/O priority, installs ~/.local/bin/quotum and the Omarchy QML plugin.</p>
+          <pre class="console-pre" id="console-pre">scripts/install-omarchy.sh
+omarchy bar put mkukuruza.quotum --section right</pre>
+        </div>
+        <details class="uninstall-details">
+          <summary>Uninstall cleanly</summary>
+          <pre>omarchy bar remove mkukuruza.quotum
+rm -rf ~/.local/bin/quotum ~/.config/omarchy/plugins/mkukuruza.quotum ~/.cache/quotum ~/.config/quotum</pre>
+        </details>
+      </div>
+
+      <div id="security" style="padding-top:16px;">
+        <div class="sec-eyebrow">04 / Security model</div>
+        <h2>Read-only by default</h2>
+        <p class="sec-lead">Quotum reads credentials from existing agent logins without rewriting tokens or spawning arbitrary commands.</p>
+        <edge-light class="sec-grid">
+          <article class="sec-card">
+            <div class="sec-num">01 / FILES</div>
+            <h3>Safe file reads</h3>
+            <p>Regular files are opened with <code>O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC</code>, verified via fstat for current-user ownership, and read under a hard byte limit.</p>
+          </article>
+          <article class="sec-card">
+            <div class="sec-num">02 / NETWORK</div>
+            <h3>Fixed HTTPS allowlists</h3>
+            <p>Remote calls require HTTPS against fixed host allowlists per provider, zero redirects, a 10 s timeout, and a 1 MiB body cap. Plain HTTP is restricted to loopback Ollama.</p>
+          </article>
+          <article class="sec-card">
+            <div class="sec-num">03 / CREDENTIALS</div>
+            <h3>Shell-free keyring and token hygiene</h3>
+            <p>Secret Service lookups use a strict <code>secret-tool lookup</code> allowlist (up to 8 args, 5 s timeout). OAuth entries are skipped for static API keys, refresh tokens are never rotated, and HTTP 401/403/429 back off for 5 minutes.</p>
+          </article>
+          <article class="sec-card">
+            <div class="sec-num">04 / OUTPUT</div>
+            <h3>Plain-text UI and 0600 cache</h3>
+            <p>Control and bidi characters are stripped before display in QML and Waybar tooltips. Per-account caches use hash keys in mode 0600 and store no credentials.</p>
+          </article>
+        </edge-light>
+      </div>
+    </section>
+  </main>
+
+  <!-- Band 6: Horizon Glow Closing Band -->
+  <horizon-glow color="#f38d70" ground="#0d0b0b">
+    <footer class="closing-wrap">
+      <div class="closing-head">
+        <h2>Ready for your bar.</h2>
+        <p>MIT-licensed Rust binary with native Omarchy QML and Waybar output. Zero daemon, zero telemetry.</p>
+        <div class="closing-actions">
+          <a class="btn closing-btn-dark" href="https://github.com/mkukuruza/quotum">View on GitHub &rarr;</a>
+          <a class="btn closing-btn-ghost" href="https://github.com/mkukuruza/quotum/releases/latest">Latest release</a>
+        </div>
+      </div>
+      <div class="watermark" aria-hidden="true">QUOTUM</div>
+      <div class="foot-bar">
+        <span>MIT License &middot; Ghost Studio components (CC BY 4.0)</span>
+        <div class="foot-links">
+          <a href="https://github.com/mkukuruza/quotum">Repository</a>
+          <a href="https://github.com/mkukuruza/quotum/releases/latest">Releases</a>
+          <a href="https://github.com/mkukuruza/quotum/blob/main/SECURITY.md">SECURITY.md</a>
+          <a href="https://github.com/mkukuruza/quotum/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>
+          <a href="https://github.com/mkukuruza/quotum/blob/main/docs/CREDITS.md">CREDITS.md</a>
+        </div>
+      </div>
+    </footer>
+  </horizon-glow>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("theme-toggle");
+
+      const COLOR_ONLY_ICONS = new Set(["claude", "deepseek", "vibe"]);
+
+      function activeTheme() {
+        const explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+
+      function iconPath(id) {
+        const light = activeTheme() === "light" && !COLOR_ONLY_ICONS.has(id);
+        return `./assets/${id}${light ? "-light" : ""}.svg`;
+      }
+
+      function syncIcons() {
+        document.querySelectorAll("img[data-icon]").forEach((img) => {
+          img.src = iconPath(img.dataset.icon);
+        });
+      }
+
+      function syncThemeUi() {
+        themeBtn.textContent = activeTheme() === "light" ? "Dark" : "Light";
+        syncIcons();
+      }
+
+      themeBtn.addEventListener("click", () => {
+        const next = activeTheme() === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", next);
+        syncThemeUi();
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+          if (!root.getAttribute("data-theme")) syncThemeUi();
+        });
+      }
+
+      // --- Shared pace math ---
+      function formatDuration(mins) {
+        const m = Math.max(0, Math.round(mins));
+        const d = Math.floor(m / 1440);
+        const h = Math.floor((m % 1440) / 60);
+        const rem = m % 60;
+        if (d > 0) return `${d}d ${h}h`;
+        if (h > 0) return `${h}h ${rem}m`;
+        return `${rem}m`;
+      }
+
+      function paceInfo(usedPct, elapsedPct, windowMins) {
+        const used = Math.max(0, Math.min(100, usedPct));
+        const elapsed = Math.max(1, Math.min(99, elapsedPct));
+        const ratio = used / elapsed;
+        const leftMins = windowMins * (1 - elapsed / 100);
+        const runsOutMins = used > 0 ? (elapsed / used) * windowMins * (1 - used / 100) : leftMins;
+        const early = ratio > 1.05 && used < 100;
+        return { ratio, leftMins, runsOutMins, early };
+      }
+
+      // --- Live Interactive Hero Quotum Panel ---
+      let activeCodex = "main";
+      let refreshCount = 0;
+
+      const HERO_DATA = [
+        {
+          id: "claude", name: "Claude", account: "Work · Max", icon: "claude", multi: false,
+          limits: [
+            { label: "Session (5h)", used: 62, elapsed: 38, windowMins: 300 },
+            { label: "Weekly (7d)", used: 44, elapsed: 55, windowMins: 10080 }
+          ]
+        },
+        {
+          id: "codex-main", name: "Codex", account: "Main · Plus", icon: "codex", multi: true, codexKey: "main",
+          limits: [
+            { label: "Session (5h)", used: 59, elapsed: 18, windowMins: 300 },
+            { label: "Weekly (7d)", used: 41, elapsed: 7, windowMins: 10080 }
+          ]
+        },
+        {
+          id: "codex-alex", name: "Codex", account: "alex@example.com · Plus", icon: "codex", multi: true, codexKey: "alex",
+          limits: [
+            { label: "Session (5h)", used: 35, elapsed: 42, windowMins: 300 },
+            { label: "Weekly (7d)", used: 78, elapsed: 52, windowMins: 10080 }
+          ]
+        },
+        {
+          id: "agy", name: "Gemini", account: "ag2", icon: "agy", multi: false,
+          limits: [
+            { label: "Session (5h)", used: 92, elapsed: 68, windowMins: 300 },
+            { label: "Weekly (7d)", used: 51, elapsed: 61, windowMins: 10080 }
+          ]
+        },
+        {
+          id: "droid", name: "Droid", account: "Team Annual", icon: "droid", multi: false,
+          limits: [
+            { label: "Weekly (7d)", used: 37, elapsed: 71, windowMins: 10080 },
+            { label: "Monthly", used: 14, elapsed: null, windowMins: 43200 }
+          ]
+        },
+        {
+          id: "commandcode", name: "Command Code", account: "GOAT", icon: "commandcode", multi: false,
+          limits: [
+            { label: "Session (5h)", used: 18, elapsed: 65, windowMins: 300 },
+            { label: "Weekly (7d)", used: 59, elapsed: 76, windowMins: 10080 }
+          ]
+        }
+      ];
+
+      const entriesEl = document.getElementById("q-entries");
+      const tooltipEl = document.getElementById("q-tooltip");
+      const footerEl = document.getElementById("q-footer");
+      const refreshBtn = document.getElementById("q-refresh-btn");
+      const barToggle = document.getElementById("bar-toggle");
+      const livePopup = document.getElementById("live-popup");
+      const popupClosed = document.getElementById("popup-closed");
+
+      function showTooltip(name, account, lim) {
+        if (lim.elapsed === null) {
+          tooltipEl.innerHTML = `<span>${name} (${account}) &middot; ${lim.label}: ${lim.used}% used</span><span class="q-tooltip-idle">Calendar month omits pace tick</span>`;
+          return;
+        }
+        const info = paceInfo(lim.used, lim.elapsed, lim.windowMins);
+        const resetStr = formatDuration(info.leftMins);
+        const line2 = info.early
+          ? `Pace ${info.ratio.toFixed(1)}x &middot; runs out in ${formatDuration(info.runsOutMins)}`
+          : `Pace ${info.ratio.toFixed(1)}x &middot; lasts until reset`;
+        tooltipEl.innerHTML = `<span>${lim.label}: ${lim.used}% used, resets in ${resetStr}</span><span class="q-tooltip-sub">${line2}</span>`;
+      }
+
+      function renderHeroPanel(animateBars) {
+        entriesEl.replaceChildren();
+        HERO_DATA.forEach((entry) => {
+          const wrap = document.createElement("div");
+          wrap.className = "q-entry";
+
+          const head = document.createElement("div");
+          head.className = "q-head";
+
+          const prov = document.createElement("div");
+          prov.className = "q-prov";
+          const img = document.createElement("img");
+          img.dataset.icon = entry.icon;
+          img.src = iconPath(entry.icon);
+          img.alt = "";
+          const nameEl = document.createElement("span");
+          nameEl.className = "q-name";
+          nameEl.textContent = entry.name;
+          const acctEl = document.createElement("span");
+          acctEl.className = "q-acct";
+          acctEl.textContent = entry.account;
+          prov.append(img, nameEl, acctEl);
+          head.append(prov);
+
+          if (entry.multi) {
+            if (activeCodex === entry.codexKey) {
+              const star = document.createElement("span");
+              star.className = "q-star";
+              star.title = "Active account";
+              star.setAttribute("aria-label", `${entry.account} active`);
+              star.textContent = "\u2605";
+              head.append(star);
+            } else {
+              const sw = document.createElement("button");
+              sw.type = "button";
+              sw.className = "q-switch";
+              sw.textContent = "\u21c4";
+              sw.title = `Switch Codex to ${entry.account}`;
+              sw.setAttribute("aria-label", `Switch Codex to ${entry.account}`);
+              sw.addEventListener("click", () => {
+                activeCodex = entry.codexKey;
+                tooltipEl.innerHTML = `<span>Switched active Codex account</span><span class="q-tooltip-sub">${entry.account}</span>`;
+                renderHeroPanel(false);
+              });
+              head.append(sw);
+            }
+          }
+
+          wrap.append(head);
+
+          entry.limits.forEach((lim) => {
+            const row = document.createElement("div");
+            row.className = "q-row";
+            row.tabIndex = 0;
+
+            const lbl = document.createElement("span");
+            lbl.className = "q-lbl";
+            lbl.textContent = lim.label;
+
+            const meter = document.createElement("div");
+            meter.className = "q-meter";
+
+            const fill = document.createElement("div");
+            fill.className = "q-fill";
+            const info = lim.elapsed !== null ? paceInfo(lim.used, lim.elapsed, lim.windowMins) : null;
+            if (lim.used >= 90) fill.classList.add("alarm");
+            else if (lim.used >= 75 || (info && info.early && lim.used >= 50)) fill.classList.add("warn");
+            fill.style.width = animateBars ? "0%" : `${lim.used}%`;
+            if (animateBars) {
+              requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${lim.used}%`; }));
+            }
+            meter.append(fill);
+
+            if (lim.elapsed !== null) {
+              const tick = document.createElement("div");
+              tick.className = "q-pace";
+              tick.style.left = `${lim.elapsed}%`;
+              meter.append(tick);
+            }
+
+            const val = document.createElement("span");
+            val.className = "q-val" + (lim.used >= 90 ? " alarm" : "");
+            const resetShort = lim.elapsed !== null ? formatDuration(info.leftMins) : "25d 0h";
+            val.textContent = `${lim.used}% \u00b7 ${resetShort}`;
+
+            row.append(lbl, meter, val);
+            const trigger = () => showTooltip(entry.name, entry.account, lim);
+            row.addEventListener("pointerenter", trigger);
+            row.addEventListener("focus", trigger);
+            wrap.append(row);
+          });
+
+          entriesEl.append(wrap);
+        });
+      }
+
+      function triggerRefresh() {
+        refreshCount += 1;
+        refreshBtn.classList.add("spin");
+        setTimeout(() => refreshBtn.classList.remove("spin"), 320);
+        renderHeroPanel(true);
+        footerEl.textContent = refreshCount === 1
+          ? "Refreshed just now \u00b7 R refreshes now"
+          : `Refreshed (${refreshCount}) \u00b7 R refreshes now`;
+      }
+
+      refreshBtn.addEventListener("click", triggerRefresh);
+      barToggle.addEventListener("click", () => {
+        const isOpen = barToggle.getAttribute("aria-expanded") === "true";
+        barToggle.setAttribute("aria-expanded", String(!isOpen));
+        livePopup.classList.toggle("hidden", isOpen);
+        popupClosed.hidden = !isOpen;
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "r" || e.key === "R") {
+          if (barToggle.getAttribute("aria-expanded") === "true") triggerRefresh();
+        }
+      });
+
+      // --- Burn-pace Simulator ---
+      const simUsed = document.getElementById("sim-used");
+      const simElapsed = document.getElementById("sim-elapsed");
+      const simUsedOut = document.getElementById("sim-used-out");
+      const simElapsedOut = document.getElementById("sim-elapsed-out");
+      const simFill = document.getElementById("sim-fill");
+      const simTick = document.getElementById("sim-tick");
+      const simPctReset = document.getElementById("sim-pct-reset");
+      const simReadout = document.getElementById("sim-readout");
+
+      function updateSim() {
+        const used = Number(simUsed.value);
+        const elapsed = Number(simElapsed.value);
+        const info = paceInfo(used, elapsed, 300);
+        simUsedOut.textContent = `${used}%`;
+        simElapsedOut.textContent = `${elapsed}%`;
+        simFill.style.width = `${used}%`;
+        simFill.classList.toggle("alarm", used >= 90);
+        simFill.classList.toggle("warn", used < 90 && (used >= 75 || (info.early && used >= 50)));
+        simTick.style.left = `${elapsed}%`;
+        const resetStr = formatDuration(info.leftMins);
+        simPctReset.textContent = `${used}% \u00b7 ${resetStr}`;
+        simPctReset.style.color = used >= 90 ? "var(--urgent)" : "var(--muted)";
+        const status = used >= 100
+          ? "Limit reached &middot; waiting for reset"
+          : (info.early
+            ? `Pace ${info.ratio.toFixed(1)}x &middot; runs out in ${formatDuration(info.runsOutMins)}`
+            : `Pace ${info.ratio.toFixed(1)}x &middot; lasts until reset`);
+        simReadout.innerHTML = `Session (5-hour): ${used}% used, resets in ${resetStr}<br /><strong>${status}</strong>`;
+      }
+
+      simUsed.addEventListener("input", updateSim);
+      simElapsed.addEventListener("input", updateSim);
+
+      // --- Provider Ledger ---
+      const PROVIDERS = [
+        { icon: "claude", name: "Claude Code", desc: "Anthropic OAuth usage via CLI token", cap: "Omarchy switch", tags: ["multi", "oauth"] },
+        { icon: "codex", name: "OpenAI Codex", desc: "Codex CLI app-server per account home", cap: "Omarchy switch", tags: ["multi", "oauth"] },
+        { icon: "agy", name: "Antigravity (Gemini)", desc: "Official agy -p /usage across isolated aliases", cap: "Multi-alias", tags: ["multi", "oauth"] },
+        { icon: "grok", name: "Grok", desc: "xAI billing API for weekly and monthly caps", cap: "Omarchy switch", tags: ["multi", "oauth"] },
+        { icon: "copilot", name: "GitHub Copilot", desc: "COPILOT_QUOTA_TOKEN, keyring, or gh auth", cap: "Launch", tags: ["oauth"] },
+        { icon: "cursor", name: "Cursor", desc: "Connect JSON dashboard API or read-only IDE store", cap: "Launch", tags: ["oauth"] },
+        { icon: "droid", name: "Factory Droid", desc: "api.factory.ai billing limits, read-only login", cap: "Launch", tags: ["oauth"] },
+        { icon: "opencode", name: "OpenCode Go", desc: "Go gateway usage across saved sign-ins", cap: "Launch", tags: ["oauth"] },
+        { icon: "commandcode", name: "Command Code", desc: "Credit ledger and subscription window", cap: "Launch", tags: ["oauth"] },
+        { icon: "kimi", name: "Kimi Code", desc: "api.kimi.com / api.kimi.ai, incl. 2.x global logins", cap: "Launch", tags: ["oauth"] },
+        { icon: "vibe", name: "Mistral Vibe", desc: "Monthly Vibe Code and API allowances", cap: "Launch", tags: ["oauth"] },
+        { icon: "amp", name: "Amp", desc: "Official amp usage CLI report", cap: "Launch", tags: ["oauth"] },
+        { icon: "minimax", name: "MiniMax", desc: "Token Plan API for global and China regions", cap: "Read-only", tags: ["key"] },
+        { icon: "ollama", name: "Ollama Cloud", desc: "ollama.com/api/balance or loopback local daemon", cap: "Read-only", tags: ["key"] },
+        { icon: "deepseek", name: "DeepSeek", desc: "Single API key, single GET balance check", cap: "Read-only", tags: ["key"] },
+        { icon: "openrouter", name: "OpenRouter", desc: "Single API key, single GET credit balance", cap: "Read-only", tags: ["key"] },
+        { icon: "zai", name: "Z.ai", desc: "Single API key, single GET quota check", cap: "Read-only", tags: ["key"] },
+        { icon: "synthetic", name: "Synthetic", desc: "Single API key, single GET quota check", cap: "Read-only", tags: ["key"] },
+        { icon: "custom", name: "Custom", desc: "Declarative HTTPS JSON endpoints in config.json", cap: "HTTPS JSON", tags: ["key"], wide: true }
+      ];
+
+      const ledgerEl = document.getElementById("provider-ledger");
+      PROVIDERS.forEach((p) => {
+        const row = document.createElement("div");
+        row.className = "prov-row" + (p.wide ? " custom-row" : "");
+        row.dataset.tags = p.tags.join(" ");
+        const img = document.createElement("img");
+        img.dataset.icon = p.icon;
+        img.src = iconPath(p.icon);
+        img.alt = "";
+        const main = document.createElement("div");
+        main.className = "prov-main";
+        const nm = document.createElement("div");
+        nm.className = "prov-name";
+        nm.textContent = p.name;
+        const ds = document.createElement("div");
+        ds.className = "prov-desc";
+        ds.textContent = p.desc;
+        main.append(nm, ds);
+        const cap = document.createElement("span");
+        cap.className = "prov-cap";
+        cap.textContent = p.cap;
+        row.append(img, main, cap);
+        ledgerEl.append(row);
+      });
+
+      document.querySelectorAll(".flt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".flt-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          ledgerEl.querySelectorAll(".prov-row").forEach((row) => {
+            const tags = row.dataset.tags.split(" ");
+            row.hidden = filter !== "all" && !tags.includes(filter);
+          });
+        });
+      });
+
+      // --- Tabbed Install Console ---
+      const INSTALL_TABS = {
+        omarchy: {
+          note: "Builds with CARGO_BUILD_JOBS=2 at lowest CPU and I/O priority, installs ~/.local/bin/quotum and the Omarchy QML plugin.",
+          code: "scripts/install-omarchy.sh\nomarchy bar put mkukuruza.quotum --section right"
+        },
+        waybar: {
+          note: "Works on CachyOS Hyprland, Niri, Sway, Arch, and Fedora. Copies sample config.jsonc and style.css files to ~/.local/share/quotum/waybar/.",
+          code: "scripts/install-waybar.sh\nquotum usage --waybar"
+        },
+        prebuilt: {
+          note: 'No Rust toolchain required. Grab the latest archive and SHA256SUMS from <a href="https://github.com/mkukuruza/quotum/releases/latest">GitHub Releases</a>.',
+          code: "sha256sum -c SHA256SUMS --ignore-missing\ntar -xzf quotum-<tag>-linux-x86_64.tar.gz\ninstall -m 0755 quotum ~/.local/bin/quotum"
+        },
+        pkgbuild: {
+          note: "Build and install as a native Arch or CachyOS package from contrib/aur/PKGBUILD.",
+          code: "cd contrib/aur\nmakepkg -si"
+        }
+      };
+
+      const consoleNote = document.getElementById("console-note");
+      const consolePre = document.getElementById("console-pre");
+      const consoleCopy = document.getElementById("console-copy");
+
+      document.querySelectorAll(".tab-btn").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((t) => t.setAttribute("aria-selected", "false"));
+          tab.setAttribute("aria-selected", "true");
+          const item = INSTALL_TABS[tab.dataset.tab];
+          consoleNote.innerHTML = item.note;
+          consolePre.textContent = item.code;
+        });
+      });
+
+      consoleCopy.addEventListener("click", () => {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(consolePre.textContent).then(() => {
+          const prev = consoleCopy.textContent;
+          consoleCopy.textContent = "Copied";
+          setTimeout(() => { consoleCopy.textContent = prev; }, 1200);
+        });
+      });
+
+      // Boot
+      syncThemeUi();
+      renderHeroPanel(false);
+      updateSim();
+    })();
+  </script>
+</body>
+</html>

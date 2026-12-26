@@ -1,0 +1,12 @@
+// Drop this module into your Waybar config (Hyprland, Niri, Sway).
+{
+  "custom/quotum": {
+    "exec": "quotum usage --waybar",
+    "return-type": "json",
+    "interval": 300,
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "quotum usage --waybar",
+    "on-click-middle": "quotum usage --force --waybar"
+  }
+}

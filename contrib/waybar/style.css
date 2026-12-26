@@ -1,0 +1,16 @@
+/* Optional Waybar styling for custom/quotum */
+#custom-quotum {
+  padding: 0 8px;
+}
+
+#custom-quotum.warning {
+  color: #e5c07b;
+}
+
+#custom-quotum.critical {
+  color: #e06c75;
+}
+
+#custom-quotum.empty {
+  opacity: 0.5;
+}

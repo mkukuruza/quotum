@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings -W clippy::large_futures -W clippy::unimplemented
+      - run: cargo test --locked
+      - name: Check duplicate crates
+        run: |
+          dups="$(cargo tree --duplicates --locked)"
+          test -z "$dups" || { echo "$dups"; exit 1; }
+      - run: node --test tests/qml_model_test.mjs
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories bans sources licenses
